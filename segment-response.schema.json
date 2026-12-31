@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Soundskip experiment segment response",
+  "$comment": "Wire checks also require duplicate-key rejection, decimal integer tokens, and endMs > startMs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "episodeKey",
+    "segments"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 0
+    },
+    "episodeKey": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]",
+      "not": {
+        "pattern": "[^a-z0-9_-]"
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/segment"
+      }
+    }
+  },
+  "$defs": {
+    "time": {
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 86400000,
+      "multipleOf": 10
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "startMs",
+        "endMs",
+        "algorithm",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "category": {
+          "type": "string",
+          "const": "sponsor"
+        },
+        "startMs": {
+          "$ref": "#/$defs/time"
+        },
+        "endMs": {
+          "$ref": "#/$defs/time"
+        },
+        "algorithm": {
+          "type": "string",
+          "const": "pcm8k-sha256-v0"
+        },
+        "before": {
+          "$ref": "#/$defs/digest"
+        },
+        "after": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    }
+  }
+}
