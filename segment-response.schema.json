@@ -26,54 +26,49 @@
     "segments": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/segment"
-      }
-    }
-  },
-  "$defs": {
-    "time": {
-      "type": "integer",
-      "minimum": 1000,
-      "maximum": 86400000,
-      "multipleOf": 10
-    },
-    "digest": {
-      "type": "string",
-      "minLength": 64,
-      "maxLength": 64,
-      "pattern": "^[0-9a-f]{64}$"
-    },
-    "segment": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "category",
-        "startMs",
-        "endMs",
-        "algorithm",
-        "before",
-        "after"
-      ],
-      "properties": {
-        "category": {
-          "type": "string",
-          "const": "sponsor"
-        },
-        "startMs": {
-          "$ref": "#/$defs/time"
-        },
-        "endMs": {
-          "$ref": "#/$defs/time"
-        },
-        "algorithm": {
-          "type": "string",
-          "const": "pcm8k-sha256-v0"
-        },
-        "before": {
-          "$ref": "#/$defs/digest"
-        },
-        "after": {
-          "$ref": "#/$defs/digest"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "startMs",
+          "endMs",
+          "algorithm",
+          "before",
+          "after"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "const": "sponsor"
+          },
+          "startMs": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 86400000,
+            "multipleOf": 10
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 86400000,
+            "multipleOf": 10
+          },
+          "algorithm": {
+            "type": "string",
+            "const": "pcm8k-sha256-v0"
+          },
+          "before": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "after": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          }
         }
       }
     }

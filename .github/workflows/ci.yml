@@ -25,45 +25,5 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/validator"
           "$RUNNER_TEMP/validator/bin/pip" install jsonschema==4.26.0
-      - name: Check schema, examples, and local references
-        run: |
-          "$RUNNER_TEMP/validator/bin/python" - <<'PY'
-          import json
-          from pathlib import Path
-          from jsonschema import Draft202012Validator
-
-          paths = [Path("segment-response.schema.json"), Path("openapi.json")]
-          paths += list(Path("examples").glob("*.json"))
-          documents = {path: json.loads(path.read_text(encoding="utf-8")) for path in paths}
-          schema = documents[Path("segment-response.schema.json")]
-          Draft202012Validator.check_schema(schema)
-          validator = Draft202012Validator(schema)
-          validator.validate(documents[Path("examples/demo.json")])
-
-          def check_references(value, source):
-              if isinstance(value, dict):
-                  for field in ("$ref", "externalValue"):
-                      if field in value:
-                          name, _, pointer = value[field].partition("#")
-                          target = source.parent / name if name else source
-                          resolved = documents[target]
-                          if pointer:
-                              assert pointer.startswith("/"), value[field]
-                              for part in pointer[1:].split("/"):
-                                  resolved = resolved[part.replace("~1", "/").replace("~0", "~")]
-                  for child in value.values():
-                      check_references(child, source)
-              elif isinstance(value, list):
-                  for child in value:
-                      check_references(child, source)
-
-          for path, document in documents.items():
-              check_references(document, path)
-          vectors = documents[Path("examples/matching.json")]
-          validator.validate(documents[Path("examples") / vectors["response"]])
-          api = documents[Path("openapi.json")]
-          assert api["openapi"].startswith("3.1.")
-          assert set(api["paths"]) == {"/v0/episodes/{episodeKey}/segments"}
-          assert set(next(iter(api["paths"].values()))) == {"get"}
-          print("Schema, response examples, and local references passed")
-          PY
+      - name: Check schema, demo, and OpenAPI links
+        run: '"$RUNNER_TEMP/validator/bin/python" .github/check-artifacts.py'

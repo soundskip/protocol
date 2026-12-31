@@ -17,13 +17,13 @@
       "name": "ad removed",
       "prefixMs": 1000,
       "adMs": 0,
-      "resolvedMs": [[2000, 2000]]
+      "resolvedMs": []
     },
     {
       "name": "last fitting window",
       "prefixMs": 0,
       "adMs": 0,
-      "resolvedMs": [[1000, 1000]]
+      "resolvedMs": []
     }
   ]
 }
