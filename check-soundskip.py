@@ -81,7 +81,6 @@ def check(args, root):
     expected_marker = c.load_response(fixture, "demo")
     annotations = root / "annotations"
     annotations.mkdir()
-    (annotations / "demo.json").write_bytes(fixture)
     reference = root / "reference.wav"
     write_wav(reference, c.demo_pcm())
     marked = run([args.soundskip, "mark", reference, "--episode", "demo",
@@ -91,6 +90,7 @@ def check(args, root):
         raise RuntimeError("marker does not match protocol fixture\n"
                            f"marker: {json.dumps(marker, sort_keys=True)}\n"
                            f"fixture: {json.dumps(expected_marker, sort_keys=True)}")
+    (annotations / "demo.json").write_bytes(marked)
     print("PASS: marker matches protocol fixture", flush=True)
 
     with socket.socket() as reservation:
