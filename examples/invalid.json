@@ -1,0 +1,46 @@
+[
+  {
+    "name": "duplicate root member",
+    "json": "{\"version\":0,\"version\":0,\"episodeKey\":\"demo\",\"segments\":[]}"
+  },
+  {
+    "name": "escaped duplicate member",
+    "json": "{\"version\":0,\"\\u0076ersion\":0,\"episodeKey\":\"demo\",\"segments\":[]}"
+  },
+  {
+    "name": "fractional token",
+    "json": "{\"version\":0.0,\"episodeKey\":\"demo\",\"segments\":[]}"
+  },
+  {
+    "name": "exponent token",
+    "json": "{\"version\":0e0,\"episodeKey\":\"demo\",\"segments\":[]}"
+  },
+  {
+    "name": "nonfinite token",
+    "json": "{\"version\":NaN,\"episodeKey\":\"demo\",\"segments\":[]}"
+  },
+  {
+    "name": "additional field",
+    "json": "{\"version\":0,\"episodeKey\":\"demo\",\"segments\":[],\"extra\":0}"
+  },
+  {
+    "name": "missing field",
+    "json": "{\"version\":0,\"episodeKey\":\"demo\"}"
+  },
+  {
+    "name": "non-array segments",
+    "json": "{\"version\":0,\"episodeKey\":\"demo\",\"segments\":null}"
+  },
+  {
+    "name": "trailing newline in key",
+    "json": "{\"version\":0,\"episodeKey\":\"demo\\n\",\"segments\":[]}"
+  },
+  {
+    "name": "non-increasing interval",
+    "json": "{\"version\":0,\"episodeKey\":\"demo\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":1000,\"endMs\":1000,\"algorithm\":\"pcm8k-sha256-v0\",\"before\":\"a31491cb4a5beaed1e1b4d985784e1a5280ad8fa4164786a18464deb72222ff3\",\"after\":\"92c22cbe4fee89b53a3c93fa9690b334e7637d5ff693f7db54e5e791b5d21546\"}]}"
+  },
+  {
+    "name": "malformed JSON",
+    "json": "{\"version\":0,\"episodeKey\":\"demo\",\"segments\":[],}"
+  }
+]

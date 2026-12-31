@@ -10,6 +10,7 @@ Requires Python 3.10+; no packages to install. From this checkout:
 
 ```sh
 python3 conformance.py
+python3 -m unittest -v
 ```
 
 The check derives both anchor digests from samples, validates
@@ -22,6 +23,11 @@ reference: [(2000, 4000)]
 shifted listener: [(2230, 2730)]
 ad removed: [(2000, 2000)]
 ```
+
+Tests cover the portable raw-JSON cases in
+[`examples/invalid.json`](examples/invalid.json), field/number validation, and
+matching failures. Two additional schema-engine tests run if `jsonschema` is
+installed; otherwise those tests are explicitly skipped.
 
 ## HTTP contract
 
