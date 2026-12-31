@@ -1,0 +1,53 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Soundskip v0 annotation API",
+    "version": "0",
+    "description": "Experimental exact-window PCM annotations. The authoritative [v0 specification](SPEC.md) includes strict wire validation and local matching rules beyond JSON Schema. Attribution: Soundskip contributors.",
+    "license": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "identifier": "CC-BY-4.0"
+    }
+  },
+  "paths": {
+    "/v0/episodes/{episodeKey}/segments": {
+      "get": {
+        "operationId": "getSegments",
+        "summary": "Get reference sponsor-segment annotations",
+        "description": "Resolve anchors against local PCM before considering skips; reference timestamps are never a fallback. Invalid keys must be rejected, but v0 specifies neither their HTTP status nor an error-body format.",
+        "parameters": [
+          {
+            "name": "episodeKey",
+            "in": "path",
+            "required": true,
+            "description": "Opaque ASCII key. No derivation, normalization, or case folding. The response key must equal this key.",
+            "schema": {
+              "$ref": "./segment-response.schema.json#/properties/episodeKey"
+            },
+            "example": "demo"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Segment response. Strict JSON parsing, cross-field validation, and whole-listener matching are also required by SPEC.md.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./segment-response.schema.json"
+                },
+                "examples": {
+                  "demo": {
+                    "externalValue": "./examples/demo.json"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown valid episode key. No error-body format is specified. Any non-200 response yields no skip."
+          }
+        }
+      }
+    }
+  }
+}
