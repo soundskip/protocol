@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Soundskip distribution v1 shared types",
+  "$defs": {
+    "format": {
+      "type": "string",
+      "const": "soundskip-distribution-v1"
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "snapshot": {
+      "type": "string",
+      "minLength": 66,
+      "maxLength": 81,
+      "pattern": "^[1-9][0-9]{0,15}-[0-9a-f]{64}$",
+      "not": {
+        "pattern": "[\r\n]"
+      },
+      "description": "Decimal revision without leading zeroes, hyphen, manifest SHA-256. Check revision range and equality with metadata separately."
+    },
+    "parent": {
+      "oneOf": [
+        {
+          "type": "string",
+          "const": ""
+        },
+        {
+          "$ref": "#/$defs/snapshot"
+        }
+      ]
+    },
+    "metadataSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8388608
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "episodeKey",
+        "sha256",
+        "size"
+      ],
+      "properties": {
+        "episodeKey": {
+          "$ref": "#/$defs/digest"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "description": "Strictly ascending episodeKey, unique by key; application validation required."
+    }
+  }
+}

@@ -1,0 +1,595 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Soundskip experimental v1 private community profile",
+    "version": "1",
+    "description": "Optional private-alpha write profile; see SPEC.md. Disabled unless explicitly enabled. Invited authorized synthetic annotations only. No public contribution launch or community data license grant. Read-only playback origins and mirrors need not implement any of these paths. All private responses use Cache-Control: no-store. Requests require exact fields and strict UTF-8 JSON, no duplicates/trailing data, and a 1 MiB + 4096 byte body cap; embedded documents have a 1 MiB cap."
+  },
+  "x-soundskip-profile": {
+    "name": "community",
+    "optional": true,
+    "writesRequireExplicitOptIn": true
+  },
+  "security": [
+    {
+      "communityBearer": []
+    }
+  ],
+  "paths": {
+    "/v1/community/credentials": {
+      "post": {
+        "operationId": "redeemCommunityInvite",
+        "summary": "Redeem a private invitation",
+        "description": "Single-use invitation expires after seven days. No bearer credential is required. Returns the credential once.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedeemRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Accepted; response must not be cached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Credential"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/Limited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": []
+      }
+    },
+    "/v1/community/observations": {
+      "post": {
+        "operationId": "submitCommunityObservation",
+        "summary": "Submit a private observation",
+        "description": "201 for a new observation; 200 and the original observation ID for canonical-document replay. Conflicting idempotency-key reuse is 409. Acceptance does not promise publication.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ObservationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Accepted; response must not be cached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationAccepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/Limited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          },
+          "200": {
+            "description": "Canonical-document replay; same observation ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObservationAccepted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/community/votes": {
+      "post": {
+        "operationId": "voteCommunityObservation",
+        "summary": "Set the current vote",
+        "description": "One current vote per contributor and observation; self-votes are forbidden. An unchanged vote is a no-op.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted; response must not be cached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OK"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/Limited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/community/reports": {
+      "post": {
+        "operationId": "reportCommunityObservation",
+        "summary": "Report an observation privately",
+        "description": "One immutable report per contributor and observation. Duplicate replay is a no-op.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted; response must not be cached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OK"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/Limited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/community/moderation": {
+      "post": {
+        "operationId": "moderateCommunityObservation",
+        "summary": "Moderate an observation",
+        "description": "Administrator only. Actions append a private audit record. Report dismissals are reversible; new independent reports still require review.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Accepted; response must not be cached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OK"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Invalid"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "405": {
+            "$ref": "#/components/responses/MethodNotAllowed"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/Limited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "communityBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Server/database-scoped private credential. Use trusted HTTPS, or loopback HTTP for local tests; refuse redirects."
+      }
+    },
+    "schemas": {
+      "RedeemRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "invite"
+        ],
+        "properties": {
+          "invite": {
+            "type": "string",
+            "minLength": 1,
+            "writeOnly": true,
+            "description": "Secret; never log, cache, or distribute."
+          }
+        }
+      },
+      "Credential": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "credential",
+          "contributorId"
+        ],
+        "properties": {
+          "credential": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Bearer secret returned once. Store privately; never distribute."
+          },
+          "contributorId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque private identifier; do not publish or infer structure."
+          }
+        }
+      },
+      "ObservationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "idempotencyKey",
+          "document"
+        ],
+        "properties": {
+          "idempotencyKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^[!-~]+$",
+            "description": "Contributor-scoped key. Exact printable nonspace ASCII; no trailing newline.",
+            "not": {
+              "pattern": "[^!-~]"
+            }
+          },
+          "document": {
+            "allOf": [
+              {
+                "$ref": "../segment-response.schema.json"
+              },
+              {
+                "properties": {
+                  "segments": {
+                    "minItems": 1,
+                    "maxItems": 64
+                  }
+                }
+              }
+            ],
+            "description": "At most 1 MiB of strict v1 JSON. This optional profile additionally requires 1..64 ordered, nonoverlapping reference breaks and globally unique anchor digests (cross-role included, before != after). Generic v1 permits empty arrays and arbitrary order. Apply shared wire validation plus these stricter profile rules."
+          }
+        }
+      },
+      "ObservationAccepted": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "observationId"
+        ],
+        "properties": {
+          "observationId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque private identifier; do not publish or infer structure."
+          }
+        }
+      },
+      "VoteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "observationId",
+          "value"
+        ],
+        "properties": {
+          "observationId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque private identifier; do not publish or infer structure."
+          },
+          "value": {
+            "type": "integer",
+            "enum": [
+              1,
+              -1
+            ],
+            "description": "The raw JSON number token must be literally 1 or -1; decimal/exponent forms are rejected. JSON Schema cannot enforce token spelling."
+          }
+        }
+      },
+      "ReportRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "observationId",
+          "reason"
+        ],
+        "properties": {
+          "observationId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque private identifier; do not publish or infer structure."
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "incorrect",
+              "privacy",
+              "abuse"
+            ]
+          }
+        }
+      },
+      "ModerationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "observationId",
+          "action",
+          "reason"
+        ],
+        "properties": {
+          "observationId": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Opaque private identifier; do not publish or infer structure."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "hide",
+              "restore",
+              "dismiss-reports",
+              "restore-reports"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "1..500 UTF-8 bytes, with no U+0000. The byte limit also needs application validation.",
+            "not": {"pattern": "\\u0000"}
+          }
+        }
+      },
+      "OK": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ok"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Human-readable message, not a stable machine code."
+          }
+        }
+      }
+    },
+    "responses": {
+      "Invalid": {
+        "description": "Invalid JSON, fields, content type, bounds, or document.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Missing or invalid credentials or invitation.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Insufficient permission, disabled contributor, or forbidden operation.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Target observation is absent.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "MethodNotAllowed": {
+        "description": "Wrong method; only POST is supported on these routes.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "Allow": {
+            "schema": {
+              "type": "string",
+              "const": "POST"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Idempotency key already used with a different canonical document.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Limited": {
+        "description": "Global or daily quota exceeded.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "Retry delay in seconds when supplied.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Temporarily unavailable or concurrent slots exhausted.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}
