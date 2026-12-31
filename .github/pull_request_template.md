@@ -1,6 +1,6 @@
 ## Test evidence
 
-<!-- Results from conformance.py, unittest with requirements-test.txt installed, and any SDK/server fixture checks. -->
+<!-- Link the check job results and note any independent checks of the specification or machine-readable artifacts. -->
 
 ## Compatibility impact
 

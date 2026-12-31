@@ -1,0 +1,47 @@
+{
+  "response": "./demo.json",
+  "cases": [
+    {
+      "name": "reference",
+      "prefixMs": 1000,
+      "adMs": 2000,
+      "resolvedMs": [[2000, 4000]]
+    },
+    {
+      "name": "shifted earlier",
+      "prefixMs": 250,
+      "adMs": 2000,
+      "resolvedMs": [[1250, 3250]]
+    },
+    {
+      "name": "shifted later",
+      "prefixMs": 1500,
+      "adMs": 2000,
+      "resolvedMs": [[2500, 4500]]
+    },
+    {
+      "name": "longer ad",
+      "prefixMs": 250,
+      "adMs": 3000,
+      "resolvedMs": [[1250, 4250]]
+    },
+    {
+      "name": "shifted listener with shorter ad",
+      "prefixMs": 1230,
+      "adMs": 500,
+      "resolvedMs": [[2230, 2730]]
+    },
+    {
+      "name": "ad removed",
+      "prefixMs": 1000,
+      "adMs": 0,
+      "resolvedMs": []
+    },
+    {
+      "name": "last fitting window",
+      "prefixMs": 0,
+      "adMs": 0,
+      "resolvedMs": []
+    }
+  ]
+}
