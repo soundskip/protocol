@@ -1,0 +1,174 @@
+[
+  {
+    "name": "duplicate root member",
+    "json": "{\"version\":1,\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "escaped duplicate root member",
+    "json": "{\"version\":1,\"\\u0076ersion\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "duplicate nested member",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "escaped duplicate nested member",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"\\u0063ategory\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "fractional version token",
+    "json": "{\"version\":1.0,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "exponent version token",
+    "json": "{\"version\":1e0,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "negative-zero version token",
+    "json": "{\"version\":-0,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "boolean version",
+    "json": "{\"version\":true,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "nonfinite token",
+    "json": "{\"version\":NaN,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "fractional timestamp token",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384.0,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "exponent timestamp token",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384e0,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "negative-zero timestamp token",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":-0,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "boolean timestamp",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":true,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "UTF-8 BOM",
+    "json": "\ufeff{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "malformed JSON trailing comma",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}],}"
+  },
+  {
+    "name": "wrong version",
+    "json": "{\"version\":0,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "additional root field",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}],\"extra\":0}"
+  },
+  {
+    "name": "missing root field",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\"}"
+  },
+  {
+    "name": "non-array segments",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":null}"
+  },
+  {
+    "name": "extra nested field",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\",\"extra\":0}]}"
+  },
+  {
+    "name": "missing nested field",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\"}]}"
+  },
+  {
+    "name": "non-object segment",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[null]}"
+  },
+  {
+    "name": "uppercase episode key",
+    "json": "{\"version\":1,\"episodeKey\":\"0D8BC7F01150E89917E8E0E4DE6CC4B425CF8780E0AA27A6866A5D8EEEE0CA56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "short episode key",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca5\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "long episode key",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56a\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "trailing newline episode key",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\\n\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "non-string episode key",
+    "json": "{\"version\":1,\"episodeKey\":17,\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "unpaired surrogate in episode key",
+    "json": "{\"version\":1,\"episodeKey\":\"\\ud800\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "uppercase digest",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779CA3224DEC579C92799EC0478765F0E6E0B12B8CF2B74B60E69BB36AB6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "short digest",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab651\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "nonhex digest",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "trailing newline digest",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\\n\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "unsupported category",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"music\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "unsupported algorithm",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v0\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "mixed algorithms",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"},{\"category\":\"sponsor\",\"startMs\":2000,\"endMs\":4000,\"algorithm\":\"pcm8k-sha256-v0\",\"before\":\"a31491cb4a5beaed1e1b4d985784e1a5280ad8fa4164786a18464deb72222ff3\",\"after\":\"92c22cbe4fee89b53a3c93fa9690b334e7637d5ff693f7db54e5e791b5d21546\"}]}"
+  },
+  {
+    "name": "non-increasing interval",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":384,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "reversed reference interval",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":383,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "zero MP3 start",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":0,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "negative MP3 start",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":-1,\"endMs\":576,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "MP3 end exceeds day",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":384,\"endMs\":86400001,\"algorithm\":\"mp3-frames-sha256-v1\",\"before\":\"6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515\",\"after\":\"3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec\"}]}"
+  },
+  {
+    "name": "PCM start below one second",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":990,\"endMs\":4000,\"algorithm\":\"pcm8k-sha256-v0\",\"before\":\"a31491cb4a5beaed1e1b4d985784e1a5280ad8fa4164786a18464deb72222ff3\",\"after\":\"92c22cbe4fee89b53a3c93fa9690b334e7637d5ff693f7db54e5e791b5d21546\"}]}"
+  },
+  {
+    "name": "PCM start off ten millisecond grid",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":2001,\"endMs\":4000,\"algorithm\":\"pcm8k-sha256-v0\",\"before\":\"a31491cb4a5beaed1e1b4d985784e1a5280ad8fa4164786a18464deb72222ff3\",\"after\":\"92c22cbe4fee89b53a3c93fa9690b334e7637d5ff693f7db54e5e791b5d21546\"}]}"
+  },
+  {
+    "name": "PCM end off ten millisecond grid",
+    "json": "{\"version\":1,\"episodeKey\":\"0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56\",\"segments\":[{\"category\":\"sponsor\",\"startMs\":2000,\"endMs\":4001,\"algorithm\":\"pcm8k-sha256-v0\",\"before\":\"a31491cb4a5beaed1e1b4d985784e1a5280ad8fa4164786a18464deb72222ff3\",\"after\":\"92c22cbe4fee89b53a3c93fa9690b334e7637d5ff693f7db54e5e791b5d21546\"}]}"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Soundskip experimental v1 segment response",
+  "$comment": "Wire validation must also reject duplicate decoded member names, non-integer number tokens, negative zero, invalid UTF-8 and a BOM; require literal version token 1, endMs > startMs, and the requested episode key. Reference alignment and local matching require audio validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "episodeKey", "segments"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "episodeKey": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["category", "startMs", "endMs", "algorithm", "before", "after"],
+        "properties": {
+          "category": {"type": "string", "const": "sponsor"},
+          "startMs": {"type": "integer", "minimum": 1, "maximum": 86400000},
+          "endMs": {"type": "integer", "minimum": 1, "maximum": 86400000},
+          "algorithm": {
+            "type": "string",
+            "enum": ["pcm8k-sha256-v0", "mp3-frames-sha256-v1"]
+          },
+          "before": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "after": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64,
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "if": {"properties": {"algorithm": {"const": "pcm8k-sha256-v0"}}},
+        "then": {
+          "properties": {
+            "startMs": {"minimum": 1000, "multipleOf": 10},
+            "endMs": {"minimum": 1000, "multipleOf": 10}
+          }
+        }
+      },
+      "not": {
+        "allOf": [
+          {"contains": {"properties": {"algorithm": {"const": "pcm8k-sha256-v0"}}}},
+          {"contains": {"properties": {"algorithm": {"const": "mp3-frames-sha256-v1"}}}}
+        ]
+      }
+    }
+  }
+}

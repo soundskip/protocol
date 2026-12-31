@@ -1,7 +1,11 @@
 # Soundskip protocol
 
-A v0 reference for library and app developers using exact audio anchors to locate
-podcast sponsor segments. Audio stays local.
+Contracts for locating podcast sponsor segments with exact local audio anchors.
+
+Library and app developers can implement the unchanged [v0 PCM contract](SPEC.md)
+or the [experimental v1 contract](v1/SPEC.md), which adds portable episode
+identity and compressed MP3 frame anchors. Audio stays local. These drafts do
+not promise fuzzy matching, transcoding tolerance, or production skip accuracy.
 
 ## [Read the v0 specification](SPEC.md)
 
@@ -12,7 +16,17 @@ podcast sponsor segments. Audio stays local.
   [matching vectors](examples/matching.json).
 - [OpenAPI 3.1](openapi.json): machine-readable HTTP description.
 
-## Request segments
+## Experimental v1
+
+Start with the [v1 specification](v1/SPEC.md). It separates annotations from
+contributor observations and listener-local resolutions, and documents identity
+migration limits. Machine-readable references and synthetic fixtures are in
+[`v1/`](v1/): [JSON Schema](v1/segment-response.schema.json),
+[OpenAPI](v1/openapi.json), [identity vectors](v1/examples/identity.json), and
+[MP3 vectors](v1/examples/mp3.json). No public service is launched by this
+contract; write participation stays private pending consent and licensing.
+
+## Request v0 segments
 
 ```text
 GET /v0/episodes/{episodeKey}/segments

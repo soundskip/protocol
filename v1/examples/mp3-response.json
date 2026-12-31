@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "episodeKey": "0d8bc7f01150e89917e8e0e4de6cc4b425cf8780e0aa27a6866a5d8eeee0ca56",
+  "segments": [
+    {
+      "category": "sponsor",
+      "startMs": 384,
+      "endMs": 576,
+      "algorithm": "mp3-frames-sha256-v1",
+      "before": "6779ca3224dec579c92799ec0478765f0e6e0b12b8cf2b74b60e69bb36ab6515",
+      "after": "3cd702cec14ab57f6aee9a5edfa8be6c9467d40d28d76f30a73046a1a99270ec"
+    }
+  ]
+}
