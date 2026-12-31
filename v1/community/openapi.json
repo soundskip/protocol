@@ -243,7 +243,7 @@
       "post": {
         "operationId": "moderateCommunityObservation",
         "summary": "Moderate an observation",
-        "description": "Administrator only. Actions append a private audit record. Report dismissals are reversible; new independent reports still require review.",
+        "description": "Administrator only. hide/restore change observation visibility; dismiss-reports dismisses existing reports; restore-reports reopens dismissed reports. Actions append a private audit record. A new independent report remains unresolved without reopening earlier dismissed reports. Dismissal never bypasses two-contributor corroboration.",
         "requestBody": {
           "required": true,
           "content": {
@@ -369,7 +369,7 @@
                 }
               }
             ],
-            "description": "At most 1 MiB of strict v1 JSON. This optional profile additionally requires 1..64 ordered, nonoverlapping reference breaks and globally unique anchor digests (cross-role included, before != after). Generic v1 permits empty arrays and arbitrary order. Apply shared wire validation plus these stricter profile rules."
+            "description": "At most 1 MiB of strict v1 reference annotations. This optional profile additionally requires 1..64 ordered, nonoverlapping reference breaks and globally unique anchor digests (cross-role included, before != after). Generic v1 permits empty arrays and arbitrary order. These are publication acceptance rules, not resolved listener intervals; clients must resolve anchors against the complete local rendition without reference-timestamp fallback. Apply shared wire validation plus these stricter profile rules."
           }
         }
       },
