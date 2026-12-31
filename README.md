@@ -29,6 +29,28 @@ Tests cover the portable raw-JSON cases in
 matching failures. Two additional schema-engine tests run if `jsonschema` is
 installed; otherwise those tests are explicitly skipped.
 
+## Optional interoperability test
+
+With built [SDK](https://github.com/soundskip/sdk) and
+[server](https://github.com/soundskip/server) binaries, run:
+
+```sh
+python3 check-soundskip.py /path/to/soundskip /path/to/soundskip-server
+```
+
+This standard-library-only test generates synthetic WAVs, checks CLI marking,
+serves the fixture over loopback HTTP, and checks local resolution against
+`conformance.py`, including changed ad lengths and an empty break. It needs no
+sibling checkouts or podcast files. Temporary files and the server are cleaned
+up on exit. The fixture defaults to this repo's `examples/demo.json` regardless
+of the working directory; an optional third argument selects a demo-compatible
+fixture. The server uses an ephemeral loopback port with a small bind/start race.
+
+The separate [Interoperability workflow](.github/workflows/interoperability.yml)
+builds public `soundskip/sdk` and `soundskip/server` main against
+`soundskip/protocol` main on manual dispatch and Mondays at 06:23 UTC. It logs
+the tested revisions and does not run on pull requests or change required CI.
+
 ## HTTP contract
 
 `GET /v0/episodes/{episodeKey}/segments` returns `200 application/json` with
