@@ -49,8 +49,9 @@ field and forbids additional fields at every object depth:
   `1000 <= startMs < endMs <= 86400000`.
 - `before` and `after` are lowercase, 64-character hexadecimal SHA-256 digests.
 
-Wire JSON must be UTF-8 without a BOM. Beyond schema validation, reject duplicate
-member names at every depth before a parser discards them, reject fractional or
+Wire JSON must be UTF-8 without a BOM. The `version` value must use the literal
+JSON token `0`, not `-0`. Beyond schema validation, reject duplicate member names
+at every depth before a parser discards them, reject fractional or
 exponent number tokens (including `0.0` and `0e0` for `version`), and enforce
 `endMs > startMs`. Compare decoded member names: `"version"` and `"\u0076ersion"`
 are duplicates. Booleans are not integers; nonfinite tokens such as `NaN` and

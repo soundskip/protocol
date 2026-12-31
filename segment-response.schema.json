@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Soundskip experiment segment response",
-  "$comment": "Wire checks also require duplicate-key rejection, decimal integer tokens, and endMs > startMs.",
+  "$comment": "Wire checks also require duplicate-key rejection, decimal integer tokens, the literal token 0 for version, and endMs > startMs.",
   "type": "object",
   "additionalProperties": false,
   "required": [

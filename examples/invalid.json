@@ -16,6 +16,10 @@
     "json": "{\"version\":0e0,\"episodeKey\":\"demo\",\"segments\":[]}"
   },
   {
+    "name": "negative-zero version token",
+    "json": "{\"version\":-0,\"episodeKey\":\"demo\",\"segments\":[]}"
+  },
+  {
     "name": "nonfinite token",
     "json": "{\"version\":NaN,\"episodeKey\":\"demo\",\"segments\":[]}"
   },
