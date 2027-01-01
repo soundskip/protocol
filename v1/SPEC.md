@@ -19,7 +19,8 @@ Keep these concepts separate:
   reference timestamps and exact anchors. The GET response carries annotations.
 - An **observation** records a contributor's claim or local measurement. It may
   contain private provenance and must not be treated as a resolved annotation
-  merely because it was submitted. V1 defines no observation wire format.
+  merely because it was submitted. The shared playback contract defines no
+  observation wire format.
 - A **resolution** is a listener-local result after validating the complete
   response and finding its anchors. It contains listener positions, not copied
   reference positions. A service's reviewed annotation document and a local
@@ -30,7 +31,10 @@ podcast data. Keep write services private to invited participants using their
 own authorized synthetic annotations until consent and licensing decisions are
 explicit. No public service launch, public evidence export, or audio upload is
 part of this experimental contract. Existing repository licensing is unchanged.
-Contributor APIs and snapshot distribution are separate contracts.
+The optional [community](community/SPEC.md) and
+[distribution](distribution/SPEC.md) profiles define contributor APIs and
+snapshot publication separately. Their stricter publication acceptance rules do
+not narrow generic playback-wire acceptance.
 
 ## Identity
 
@@ -223,7 +227,7 @@ and overlapping cases. Recompute the bytes rather than treating expected
 hashes as an independent source of truth.
 
 Schema checks cover structure. Implementations must additionally check raw
-JSON token rules, homogeneous algorithms, ordered times, reference frame
-alignment when marking, and local matching semantics. Verify the shared vectors
-in implementation test suites; this repository contains contracts and examples,
-not an audio matching implementation or a conformance harness.
+JSON token rules, homogeneous algorithms, increasing times within each segment,
+reference frame alignment when marking, and local matching semantics. Verify the
+shared vectors in implementation test suites; this repository contains contracts
+and examples, not an audio matching implementation or a conformance harness.

@@ -7,24 +7,37 @@ or the [experimental v1 contract](v1/SPEC.md), which adds portable episode
 identity and compressed MP3 frame anchors. Audio stays local. These drafts do
 not promise fuzzy matching, transcoding tolerance, or production skip accuracy.
 
-## [Read the v0 specification](SPEC.md)
-
-- [Human specification](SPEC.md): authoritative wire format and matching rules.
-- [JSON Schema](segment-response.schema.json): response structure, Draft 2020-12.
-- [Examples](examples/): [response](examples/demo.json),
-  [invalid wire JSON](examples/invalid.json), and
-  [matching vectors](examples/matching.json).
-- [OpenAPI 3.1](openapi.json): machine-readable HTTP description.
-
 ## Experimental v1
 
-Start with the [v1 specification](v1/SPEC.md). It separates annotations from
-contributor observations and listener-local resolutions, and documents identity
-migration limits. Machine-readable references and synthetic fixtures are in
-[`v1/`](v1/): [JSON Schema](v1/segment-response.schema.json),
-[OpenAPI](v1/openapi.json), [identity vectors](v1/examples/identity.json), and
-[MP3 vectors](v1/examples/mp3.json). No public service is launched by this
-contract; write participation stays private pending consent and licensing.
+Start with the [v1 specification](v1/SPEC.md) for identity, reference annotations,
+and listener-local matching. Use the [JSON Schema](v1/segment-response.schema.json)
+and [read OpenAPI](v1/openapi.json) with the synthetic
+[identity](v1/examples/identity.json), [PCM](v1/examples/pcm.json),
+[MP3](v1/examples/mp3.json), and [invalid wire](v1/examples/invalid.json) fixtures.
+
+Optional profiles cover publication without changing the shared playback wire:
+
+- [Community](v1/community/SPEC.md): private-alpha contributor writes and
+  publication policy; [write OpenAPI](v1/community/openapi.json).
+- [Distribution](v1/distribution/SPEC.md): immutable snapshots and read-only
+  mirrors; [pointer](v1/distribution/current.schema.json),
+  [manifest](v1/distribution/manifest.schema.json), and
+  [changes](v1/distribution/changes.schema.json) schemas, with a
+  [snapshot fixture](v1/distribution/examples/current.json).
+
+A playback client or mirror need not support writes. No public service is
+launched by these contracts; write participation stays private pending consent
+and licensing. For runnable clients and local services, see the
+[SDK](https://github.com/soundskip/sdk) and
+[server](https://github.com/soundskip/server).
+
+## V0
+
+The unchanged [v0 specification](SPEC.md) defines the PCM wire and matching rules.
+Its machine-readable references are the [JSON Schema](segment-response.schema.json)
+and [OpenAPI 3.1](openapi.json), with synthetic [response](examples/demo.json),
+[invalid wire](examples/invalid.json), and [matching](examples/matching.json)
+fixtures.
 
 ## Request v0 segments
 
