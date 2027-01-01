@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Soundskip experimental v1 annotation API",
+    "version": "1",
+    "description": "Portable episode identity and exact PCM or MPEG-1 Layer III frame anchors. The authoritative [v1 specification](SPEC.md) defines strict wire validation, identity derivation, and local matching beyond JSON Schema. No public service or contributor write API is defined. Attribution: Soundskip contributors.",
+    "license": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "identifier": "CC-BY-4.0"
+    }
+  },
+  "paths": {
+    "/v1/episodes/{episodeKey}/segments": {
+      "get": {
+        "operationId": "getV1Segments",
+        "summary": "Get reference sponsor-segment annotations",
+        "description": "Validate the whole response and resolve its anchors against local audio before considering skips. Reference timestamps are never a fallback. Invalid keys must be rejected; their HTTP status and error-body format are unspecified. No audio, rendition ID, or private feed identifier is required for lookup.",
+        "parameters": [
+          {
+            "name": "episodeKey",
+            "in": "path",
+            "required": true,
+            "description": "Exactly 64 lowercase hexadecimal characters, derived using v1 identity. The response key must equal this key; no automatic alias migration is defined.",
+            "schema": {
+              "$ref": "./segment-response.schema.json#/properties/episodeKey"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A complete annotation document using one algorithm throughout, or an empty segments array. Strict raw JSON parsing, increasing reference times, and whole-listener matching are required in addition to schema validation.",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "./segment-response.schema.json"},
+                "examples": {
+                  "pcm": {"externalValue": "./examples/pcm.json"},
+                  "mp3": {"externalValue": "./examples/mp3-response.json"}
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown valid episode key. No error-body format is specified. Any non-200 response yields no skip."
+          }
+        }
+      }
+    }
+  }
+}

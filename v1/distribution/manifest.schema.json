@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Soundskip distribution v1 manifest",
+  "$comment": "Also enforce SPEC.md: exact UTF-8 JSON without duplicate fields or trailing data, byte caps, sorted unique keys, digest/size/revision/parent links, exact direct-parent delta, total document cap, and shared v1 document validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "revision",
+    "parent",
+    "entries",
+    "changesSha256",
+    "changesSize"
+  ],
+  "properties": {
+    "format": {
+      "$ref": "./common.schema.json#/$defs/format"
+    },
+    "revision": {
+      "$ref": "./common.schema.json#/$defs/revision"
+    },
+    "parent": {
+      "$ref": "./common.schema.json#/$defs/parent"
+    },
+    "entries": {
+      "$ref": "./common.schema.json#/$defs/entries"
+    },
+    "changesSha256": {
+      "$ref": "./common.schema.json#/$defs/digest"
+    },
+    "changesSize": {
+      "$ref": "./common.schema.json#/$defs/metadataSize"
+    }
+  }
+}
